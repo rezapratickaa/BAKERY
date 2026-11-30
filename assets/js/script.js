@@ -113,11 +113,11 @@ function loadComponent(targetSelector, filePath) {
             if (componentElement) {
                 target.replaceWith(componentElement);
                 if (filePath.includes('navbar')) {
-                    const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+                    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
                     const navLinks = componentElement.querySelectorAll('.center-nav a');
                     navLinks.forEach(link => {
                         const href = link.getAttribute('href');
-                        if (href === currentPage || (currentPage === '' && href === 'home.html')) {
+                        if (href === currentPage || ((currentPage === '' || currentPage === 'index.html') && href === 'index.html')) {
                             link.classList.add('active');
                         } else {
                             link.classList.remove('active');

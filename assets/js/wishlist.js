@@ -166,7 +166,7 @@ function initWishlistPage() {
         showToast('Anda telah berhasil keluar.');
       }
       setTimeout(() => {
-        window.location.href = 'home.html';
+        window.location.href = 'index.html';
       }, 500);
     });
   }

@@ -73,7 +73,7 @@ if (signOutBtn) {
         event.preventDefault();
         if (confirm("Apakah Anda yakin ingin sign out dari akun Anda?")) {
             localStorage.removeItem('bakery_user');
-            window.location.href = "home.html";
+            window.location.href = "index.html";
         }
     });
 }
