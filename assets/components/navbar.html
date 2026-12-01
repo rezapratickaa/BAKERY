@@ -1,7 +1,7 @@
 <nav class="navbar">
     <div class="left-nav">
         <a href="index.html">
-            <img src="assert/bakery.png" alt="Bakery Logo"
+            <img src="/assets/image/logo.jpeg" alt="Bakery Logo"
                  onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Bakery&background=EBD8BB&color=522C1A';">
         </a>
     </div>
@@ -24,18 +24,15 @@
             <i class="fa-solid fa-cart-shopping"></i>
             <span class="cart-badge" id="navbarCartBadge" hidden>0</span>
         </a>
-        <button type="button" class="navbar-login-btn" id="openAuthModalBtn" aria-label="Buka formulir login">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-            <span>Login</span>
-        </button>
     </div>
 
     <!-- POPUP MODAL AUTH (SLIDING IMAGE OVERLAY PANEL + BACKDROP BLUR) -->
+    <!--
     <dialog id="registerModal" class="register-dialog">
-        <button type="button" class="dialog-close-btn" id="closeRegisterModal" aria-label="Tutup popup">&times;</button>
-        
         <div class="auth-dialog-card">
-            <!-- PANEL KIRI: FORM LOGIN -->
+            <button type="button" class="dialog-close-btn" id="closeRegisterModal" aria-label="Tutup popup">&times;</button>
+            
+            [PANEL KIRI: FORM LOGIN]
             <div class="auth-form-panel login-panel">
                 <div class="dialog-form-header">
                     <h2>Selamat Datang</h2>
@@ -64,7 +61,7 @@
                 <p class="dialog-footer">Belum punya akun? <a href="#" id="toRegisterBtn">Daftar</a></p>
             </div>
 
-            <!-- PANEL KANAN: FORM REGISTER -->
+            [PANEL KANAN: FORM REGISTER]
             <div class="auth-form-panel register-panel">
                 <div class="dialog-form-header">
                     <h2>Register</h2>
@@ -108,7 +105,7 @@
                 <p class="dialog-footer">Sudah memiliki akun? <a href="#" id="toLoginBtn">Login</a></p>
             </div>
 
-            <!-- SLIDING IMAGE OVERLAY (Gambar yang bergeser ke kiri dan kanan) -->
+            [SLIDING IMAGE OVERLAY (Gambar yang bergeser ke kiri dan kanan)]
             <div class="image-sliding-overlay">
                 <img src="assets/image/tampak_depan_tefa.png" alt="Teaching Factory Bakery">
                 <div class="dialog-image-caption caption-login">
@@ -123,4 +120,5 @@
 
         </div>
     </dialog>
+    -->
 </nav>

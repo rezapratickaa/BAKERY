@@ -373,22 +373,15 @@ body {
     height: 34px;
     border-radius: 50%;
     border: none;
-    background: rgba(82, 44, 26, 0.08);
-    color: #522C1A;
+    background: #3A1E10;
+    color: #ffffff;
     font-size: 22px;
     line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 30;
-    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
-}
-
-.dialog-close-btn:hover {
-    background-color: #522C1A;
-    color: #ffffff;
-    transform: rotate(90deg);
+    z-index: 50;
 }
 
 /* Dua Panel Form: Login (Kiri) dan Register (Kanan) */

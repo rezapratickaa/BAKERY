@@ -138,7 +138,7 @@ main {
     height: auto;
     display: block;
     object-fit: cover;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     transition: transform 0.45s ease;
 }
 
@@ -156,11 +156,11 @@ main {
 }
 
 .product-title {
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 700;
     color: #1F1815;
     line-height: 1.2;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     letter-spacing: -0.5px;
 }
 
@@ -170,23 +170,23 @@ main {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
-    margin-bottom: 28px;
-    padding-bottom: 22px;
+    margin-bottom: 26px;
+    padding-bottom: 20px;
     border-bottom: 1px solid rgba(82, 44, 26, 0.12);
 }
 
 .product-price {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 700;
     color: #522c1a;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.4px;
 }
 
 .product-stats {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 17px;
+    font-size: 16px;
     color: #7A5E4E;
 }
 
@@ -216,17 +216,17 @@ main {
 }
 
 .section-label {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     text-transform: capitalize;
     color: #1F1815;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     letter-spacing: 0.3px;
 }
 
 .description-text {
-    font-size: 18px;
-    line-height: 1.85;
+    font-size: 17px;
+    line-height: 1.8;
     color: #5A524D;
     text-align: justify;
 }
@@ -348,7 +348,7 @@ main {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 25px;
+    font-size: 22px;
     color: #7A5E4E;
     padding-top: 14px;
     border-top: 1px dashed rgba(82, 44, 26, 0.18);
@@ -356,7 +356,7 @@ main {
 
 .order-summary-row strong {
     color: #522C1A;
-    font-size: 25px;
+    font-size: 22px;
 }
 
 /* Toast Notification */

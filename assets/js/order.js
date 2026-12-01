@@ -384,12 +384,8 @@ Mohon konfirmasi ketersediaan dan proses pesanan saya ya, terima kasih!`;
                 checkoutForm.reset();
 
                 if (typeof showToast === 'function') {
-                    showToast('Pesanan berhasil dibuat! Mengalihkan ke Pesanan Saya...');
+                    showToast('Pesanan berhasil dikirim ke WhatsApp!');
                 }
-
-                setTimeout(() => {
-                    window.location.href = 'my_order.html';
-                }, 800);
             });
         }
     }
