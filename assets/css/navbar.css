@@ -107,6 +107,7 @@ body {
 
 /* Search Box */
 .navbar .search-box {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -146,6 +147,77 @@ body {
 
 .navbar .search-box input:focus {
     width: 150px;
+}
+
+/* Search Results Dropdown */
+.navbar .search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 270px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #EBD8BB;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(43, 24, 16, 0.22);
+    padding: 6px;
+    z-index: 1200;
+}
+
+.navbar .search-results[hidden] {
+    display: none;
+}
+
+.navbar .search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #2B1810;
+    transition: background-color 0.15s ease;
+}
+
+.navbar .search-result-item:hover {
+    background-color: #FAF4EC;
+}
+
+.navbar .search-result-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #E2D7C8;
+}
+
+.navbar .search-result-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.navbar .search-result-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2B1810;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.navbar .search-result-price {
+    font-size: 12px;
+    color: #7A6559;
+}
+
+.navbar .search-result-empty {
+    padding: 12px;
+    font-size: 13px;
+    color: #7A6559;
+    text-align: center;
 }
 
 /* Cart Button */

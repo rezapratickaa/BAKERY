@@ -125,6 +125,7 @@ function loadComponent(targetSelector, filePath) {
                     });
                     updateCartBadge();
                     syncUserAuthUI();
+                    initNavbarSearch(componentElement);
                 }
             } else {
                 target.innerHTML = html;
@@ -555,6 +556,82 @@ function initPromoCarousel() {
             }
         }, { passive: true });
     }
+}
+
+// Live Search Produk di Navbar
+function ensureProductsLoaded() {
+    if (typeof PRODUCTS_DATA !== 'undefined') return Promise.resolve(PRODUCTS_DATA);
+    if (ensureProductsLoaded._promise) return ensureProductsLoaded._promise;
+    ensureProductsLoaded._promise = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'assets/js/products.js';
+        s.onload = () => resolve(typeof PRODUCTS_DATA !== 'undefined' ? PRODUCTS_DATA : []);
+        s.onerror = () => resolve([]);
+        document.head.appendChild(s);
+    });
+    return ensureProductsLoaded._promise;
+}
+
+function initNavbarSearch(navEl) {
+    const box = navEl && navEl.querySelector('.search-box');
+    const input = box && box.querySelector('input');
+    if (!box || !input) return;
+
+    const dropdown = document.createElement('div');
+    dropdown.className = 'search-results';
+    dropdown.hidden = true;
+    box.appendChild(dropdown);
+
+    let matches = [];
+
+    function renderResults() {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+            matches = [];
+            dropdown.hidden = true;
+            dropdown.innerHTML = '';
+            return;
+        }
+
+        ensureProductsLoaded().then((products) => {
+            const query = input.value.trim().toLowerCase();
+            if (!query) return;
+            matches = products.filter(p => p.name.toLowerCase().includes(query));
+
+            if (matches.length === 0) {
+                dropdown.innerHTML = '<div class="search-result-empty">Produk tidak ditemukan</div>';
+            } else {
+                dropdown.innerHTML = matches.map(p => `
+                    <a href="detail_product.html?id=${encodeURIComponent(p.id)}" class="search-result-item">
+                        <img src="${p.image}" alt="${p.name}">
+                        <div class="search-result-info">
+                            <span class="search-result-name">${p.name}</span>
+                            <span class="search-result-price">${p.price}</span>
+                        </div>
+                    </a>
+                `).join('');
+            }
+            dropdown.hidden = false;
+        });
+    }
+
+    input.addEventListener('input', renderResults);
+    input.addEventListener('focus', () => {
+        if (input.value.trim()) renderResults();
+    });
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && matches.length > 0) {
+            e.preventDefault();
+            window.location.href = `detail_product.html?id=${encodeURIComponent(matches[0].id)}`;
+        } else if (e.key === 'Escape') {
+            dropdown.hidden = true;
+            input.blur();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!box.contains(e.target)) dropdown.hidden = true;
+    });
 }
 
 // Jalankan saat halaman selesai dimuat
