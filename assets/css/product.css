@@ -28,7 +28,7 @@ body {
 }
 .hero .badge {
     font-family: 'Poppins', sans-serif;
-    font-size: 16px;
+    font-size: 20px;
     color: #EBD8BB;
     font-weight: 600;
     display: inline-block;
@@ -36,14 +36,14 @@ body {
 }
 .hero h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 46px;
+    font-size: 50px;
     color: #F7EADB;
     margin-bottom: 14px;
     line-height: 1.2;
 }
 .hero p {
     font-family: 'DM Sans', sans-serif;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.7;
     max-width: 720px;
     margin: 0 auto 30px;
@@ -54,6 +54,13 @@ body {
     justify-content: center;
     gap: 16px;
     flex-wrap: wrap;
+}
+.hero .badge,
+.hero h2,
+.hero p,
+.hero-buttons {
+    position: relative;
+    top: -110px;
 }
 
 /* =========================================================
