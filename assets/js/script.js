@@ -126,6 +126,7 @@ function loadComponent(targetSelector, filePath) {
                     updateCartBadge();
                     syncUserAuthUI();
                     initNavbarSearch(componentElement);
+                    initNavbarMenu(componentElement);
                 }
             } else {
                 target.innerHTML = html;
@@ -297,25 +298,68 @@ function loadCardComponents() {
     return loadTpl.then(tpl => {
         // 1. Render dinamis dari array PRODUCTS_DATA ke dalam container
         if (typeof PRODUCTS_DATA !== 'undefined' && containers.length > 0) {
+            const renderList = (items) => items.map(p => {
+                const imageHtml = p.image
+                    ? `<img src="${p.image}" alt="${p.name}">`
+                    : `<div class="menu-img-placeholder"><i class="fa-solid fa-bread-slice"></i></div>`;
+
+                return tpl
+                    .replaceAll('{{id}}', p.id)
+                    .replaceAll('{{name}}', p.name)
+                    .replaceAll('{{price}}', p.price)
+                    .replaceAll('{{rating}}', p.rating)
+                    .replaceAll('{{sold}}', p.sold)
+                    .replaceAll('{{image}}', imageHtml);
+            }).join('');
+
+            const pagedGroups = new Map();
+
             containers.forEach(container => {
                 const category = container.getAttribute('data-render-category');
                 const limit = parseInt(container.getAttribute('data-limit'), 10);
+                const perPage = parseInt(container.getAttribute('data-per-page'), 10);
+                const navSel = container.getAttribute('data-pagination');
                 let list = category === 'all' ? PRODUCTS_DATA : PRODUCTS_DATA.filter(p => p.category === category);
                 if (limit > 0) list = list.slice(0, limit);
 
-                container.innerHTML = list.map(p => {
-                    const imageHtml = p.image
-                        ? `<img src="${p.image}" alt="${p.name}">`
-                        : `<div class="menu-img-placeholder"><i class="fa-solid fa-bread-slice"></i></div>`;
+                if (perPage > 0 && navSel) {
+                    if (!pagedGroups.has(navSel)) pagedGroups.set(navSel, []);
+                    pagedGroups.get(navSel).push({ container, list, perPage });
+                } else {
+                    container.innerHTML = renderList(list);
+                }
+            });
 
-                    return tpl
-                        .replaceAll('{{id}}', p.id)
-                        .replace('{{name}}', p.name)
-                        .replace('{{price}}', p.price)
-                        .replace('{{rating}}', p.rating)
-                        .replace('{{sold}}', p.sold)
-                        .replace('{{image}}', imageHtml);
-                }).join('');
+            pagedGroups.forEach((group, navSel) => {
+                const nav = document.querySelector(navSel);
+                if (!nav) return;
+                const totalPages = Math.max(...group.map(g => Math.ceil(g.list.length / g.perPage)));
+
+                const showPage = (page, scroll) => {
+                    group.forEach(({ container, list, perPage }) => {
+                        const start = (page - 1) * perPage;
+                        const slice = list.slice(start, start + perPage);
+                        container.innerHTML = renderList(slice);
+                        const catWrap = container.closest('.menu-category');
+                        if (catWrap) catWrap.hidden = slice.length === 0;
+                    });
+                    nav.innerHTML =
+                        `<button type="button" class="page-btn" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>&laquo;</button>` +
+                        Array.from({ length: totalPages }, (_, i) => i + 1)
+                            .map(n => `<button type="button" class="page-btn ${n === page ? 'active' : ''}" data-page="${n}">${n}</button>`)
+                            .join('') +
+                        `<button type="button" class="page-btn" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>&raquo;</button>`;
+                    if (scroll) {
+                        (nav.closest('.menu-section') || nav).scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                };
+
+                nav.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-page]');
+                    if (!btn || btn.disabled) return;
+                    showPage(parseInt(btn.dataset.page, 10), true);
+                });
+                showPage(1, false);
             });
         }
 
@@ -634,12 +678,60 @@ function initNavbarSearch(navEl) {
     });
 }
 
+function initNavbarMenu(navEl) {
+    const btn = navEl && navEl.querySelector('.navbar-toggle');
+    if (!btn) return;
+    const icon = btn.querySelector('i');
+
+    function setOpen(open) {
+        navEl.classList.toggle('menu-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+
+    btn.addEventListener('click', () => setOpen(!navEl.classList.contains('menu-open')));
+    navEl.querySelectorAll('.center-nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (e) => {
+        if (!navEl.contains(e.target)) setOpen(false);
+    });
+}
+
+// Kirim Form Contact Us ke WhatsApp Admin
+function initContactForm() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('contactName');
+        const emailEl = document.getElementById('contactEmail');
+        const subjectEl = document.getElementById('contactSubject');
+        const messageEl = document.getElementById('contactMessage');
+
+        const name = nameEl ? nameEl.value.trim() : '';
+        const email = emailEl ? emailEl.value.trim() : '';
+        const subject = subjectEl ? subjectEl.value.trim() : '';
+        const message = messageEl ? messageEl.value.trim() : '';
+
+        if (!name || !email || !subject || !message) {
+            alert('Mohon lengkapi semua kolom yang wajib diisi.');
+            return;
+        }
+
+        const text = `Halo Admin TEFA Bakery,\n\n*Nama:* ${name}\n*Email:* ${email}\n*Subjek:* ${subject}\n*Pesan:* ${message}`;
+        window.open(`https://wa.me/6282229709664?text=${encodeURIComponent(text)}`, '_blank');
+        form.reset();
+        showToast('Mengarahkan pesan ke WhatsApp...');
+    });
+}
+
 // Jalankan saat halaman selesai dimuat
 document.addEventListener('DOMContentLoaded', () => {
     autoLoadComponents();
     loadCardComponents().then(() => initMenuFilter());
     initTestimonialsSlider();
     initPromoCarousel();
+    initContactForm();
     updateCartBadge();
     syncUserAuthUI();
     window.addEventListener('storage', () => {

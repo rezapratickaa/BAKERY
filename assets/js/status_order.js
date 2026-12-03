@@ -121,7 +121,7 @@ function loadOrderStatus() {
         items.forEach(item => {
             const row = document.createElement("article");
             row.className = "product-row";
-            const img = item.image || targetOrder.productImage || 'assets/image/card_image/roti_pizza.png';
+            const img = item.image || targetOrder.productImage || 'assets/image/Foto Roti/foto_roti_pizza.jpg';
 
             row.innerHTML = `
                 <div class="product-thumb">

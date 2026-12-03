@@ -64,7 +64,7 @@ function renderWishlist() {
     <article class="wishlist-card" data-id="${product.id}">
       <div class="wishlist-card-media">
         <a href="detail_product.html?id=${encodeURIComponent(product.id)}" aria-label="Lihat detail ${product.name}">
-          <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='assets/image/card_image/roti_pizza.png';">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='assets/image/Foto Roti/foto_roti_pizza.jpg';">
         </a>
         <span class="wishlist-category-pill">${product.category || 'Roti'}</span>
         <button type="button" class="btn-remove-wishlist" data-action="remove" data-id="${product.id}" title="Hapus dari wishlist" aria-label="Hapus ${product.name} dari wishlist">

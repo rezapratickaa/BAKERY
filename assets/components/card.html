@@ -1,10 +1,14 @@
-<div class="menu-card" data-id="{{id}}" onclick="window.location.href='detail_product.html?id={{id}}'">
-    <div class="menu-img-wrapper">
-        {{image}}
-    </div>
+<div class="menu-card" data-id="{{id}}">
+    <a href="detail_product.html?id={{id}}" class="menu-card-link">
+        <div class="menu-img-wrapper">
+            {{image}}
+        </div>
+    </a>
     <div class="menu-card-body">
         <div class="menu-card-info">
-            <h4 class="menu-name">{{name}}</h4>
+            <a href="detail_product.html?id={{id}}" class="menu-card-link">
+                <h4 class="menu-name">{{name}}</h4>
+            </a>
             <p class="menu-price">{{price}}</p>
             <div class="menu-meta">
                 <span class="menu-rating"><i class="fa-solid fa-star"></i> {{rating}}</span>

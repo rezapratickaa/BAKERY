@@ -138,6 +138,45 @@ body {
     gap: 24px;
 }
 
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #EBD8BB;
+    background: #ffffff;
+    color: #522C1A;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+    background: #FAF4EC;
+}
+
+.page-btn.active {
+    background: #522C1A;
+    border-color: #522C1A;
+    color: #ffffff;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
 /* =========================================================
    PRODUCT CARD
    ========================================================= */
@@ -262,7 +301,7 @@ body {
 /* =========================================================
    BANNER PROMO CAROUSEL
    ========================================================= */
-.promo-banner-section {
+/* .promo-banner-section {
     max-width: 1200px;
     margin: 0 auto 50px;
     padding: 0 30px;
@@ -340,7 +379,7 @@ body {
     width: 24px;
     border-radius: 6px;
     background: #4a2c20;
-}
+} */
 
 /* =========================================================
    RESPONSIVE

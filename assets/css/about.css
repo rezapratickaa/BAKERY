@@ -381,6 +381,16 @@ h1, h2, h3, h4, .about-hero-title, .about-profile-title, .about-team-title {
 }
 
 @media (max-width: 860px) {
+    .about-team,
+    .about-location {
+        padding: 60px 20px 70px;
+    }
+
+    .about-team-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
     .about-location-inner {
         grid-template-columns: 1fr;
         gap: 36px;
@@ -390,6 +400,7 @@ h1, h2, h3, h4, .about-hero-title, .about-profile-title, .about-team-title {
         order: -1;
     }
 
+    .about-team-title,
     .about-location-title {
         font-size: 28px;
     }

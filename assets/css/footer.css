@@ -126,3 +126,22 @@ body {
     }
 }
 
+@media (max-width: 600px) {
+    .footer {
+        padding: 36px 20px 24px;
+    }
+    .footer-top {
+        flex-direction: column;
+        gap: 26px;
+        padding-bottom: 28px;
+    }
+    .footer-brand {
+        max-width: 100%;
+    }
+    .footer-legal {
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+

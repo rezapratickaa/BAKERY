@@ -38,17 +38,19 @@
     <section class="menu-section">
         <div class="menu-category" id="makanan">
             <h3>Makanan</h3>
-            <div class="product-grid" data-render-category="makanan"></div>
+            <div class="product-grid" data-render-category="makanan" data-per-page="10" data-pagination="#menuPagination"></div>
         </div>
 
         <div class="menu-category" id="minuman">
             <h3>Minuman</h3>
-            <div class="product-grid" data-render-category="minuman"></div>
+            <div class="product-grid" data-render-category="minuman" data-per-page="10" data-pagination="#menuPagination"></div>
         </div>
+
+        <nav class="pagination" id="menuPagination" aria-label="Navigasi halaman produk"></nav>
     </section>
 
     <!-- Banner Promo Carousel -->
-    <section class="promo-banner-section">
+    <!-- <section class="promo-banner-section">
         <div class="promo-carousel-container">
             <div class="promo-carousel-track">
                 <div class="promo-carousel-slide">
@@ -61,10 +63,10 @@
                     <img src="assets/image/tampak_depan_tefa.png" alt="Teaching Factory Polije" class="promo-banner-img">
                 </div>
             </div>
-            <!-- Dots -->
-            <div class="promo-dots"></div>
+           - <!- Dots -->
+            <!-- <div class="promo-dots"></div>
         </div>
-    </section>
+    </section> -->
 
     <!-- Footer -->
     <div data-component="assets/components/footer.html"></div>

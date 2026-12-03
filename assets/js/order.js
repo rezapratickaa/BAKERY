@@ -354,7 +354,7 @@ Mohon konfirmasi ketersediaan dan proses pesanan saya ya, terima kasih!`;
                     address: deliveryMethod === 'pickup' ? 'Ambil di Toko (Pickup)' : address,
                     notes: notes,
                     product: productName,
-                    productImage: firstItem.image || 'assets/image/card_image/roti_pizza.png',
+                    productImage: firstItem.image || 'assets/image/Foto Roti/foto_roti_pizza.jpg',
                     emoji: '🥖',
                     qty: totalQty,
                     total: formatRupiah(total),
