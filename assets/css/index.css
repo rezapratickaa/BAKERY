@@ -153,7 +153,7 @@ h1, h2, h3, h4, .hero-title, .menu-section-title, .gallery-title, .testimonials-
    ------------------------------------------ */
 .brand-ticker {
     background-color: #522C1A;
-    padding: 35px 0;
+    padding: 24px 0;
     overflow: hidden;
     position: relative;
     border-top: 1px solid rgba(235, 216, 187, 0.15);
@@ -175,45 +175,23 @@ h1, h2, h3, h4, .hero-title, .menu-section-title, .gallery-title, .testimonials-
 .ticker-group {
     display: flex;
     align-items: center;
-    gap: 70px;
-    padding-right: 70px;
+    gap: 64px;
+    padding-right: 64px;
 }
 
-/* BBC Logo */
-.brand-bbc {
-    display: inline-flex;
-    gap: 4px;
+.brand-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
 }
 
-.brand-bbc span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    background-color: #FAF4EC;
-    color: #522C1A;
-    font-size: 15px;
-    font-weight: 800;
-    font-family: 'Arial Black', Arial, sans-serif;
-    border-radius: 2px;
+.brand-logo-wide {
+    height: 32px;
 }
 
-/* Deloitte Logo */
-.brand-deloitte {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 24px;
-    font-weight: 700;
-    color: #FAF4EC;
-    letter-spacing: -0.5px;
-}
-
-/* Unilever Logo */
-.brand-unilever {
-    font-family: 'Brush Script MT', 'Dancing Script', 'Segoe Script', cursive;
-    font-size: 28px;
-    font-weight: 600;
-    color: #FAF4EC;
+.brand-logo-invert {
+    filter: brightness(0) invert(1);
 }
 
 @keyframes marquee {
