@@ -206,35 +206,61 @@ body {
 .order-action-col {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
+    gap: 6px;
 }
 
 .order-remove-btn {
-    background: none;
-    border: none;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    background: #c0392b;
+    border: 1px solid #c0392b;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
     font-weight: 600;
-    color: #c0392b;
+    color: #ffffff;
     cursor: pointer;
     text-align: left;
-    padding: 0;
-    transition: color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .order-remove-btn:hover {
-    color: #922b21;
+    background: #922b21;
+    border-color: #922b21;
+    color: #ffffff;
 }
 
 .order-similar-link {
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid #E2D7CF;
+    border-radius: 7px;
+    background: #ffffff;
+    font-size: 11px;
     color: #8C6A54;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .order-similar-link:hover {
+    background-color: #FAF4EC;
+    border-color: #522C1A;
     color: #522C1A;
-    text-decoration: underline;
+}
+
+.order-qty-stepper button:disabled {
+    color: #B8A99D;
+    cursor: not-allowed;
+}
+
+.order-qty-stepper button:disabled:hover {
+    background: transparent;
 }
 
 /* EMPTY STATE */

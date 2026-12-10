@@ -2,14 +2,35 @@
 // CART MANAGEMENT (LOCALSTORAGE + BADGE)
 // ============================================
 const CART_STORAGE_KEY = 'bakery_cart';
+const MAX_PRODUCT_QUANTITY = 25;
 
 function getCart() {
+    let cart;
     try {
         const data = localStorage.getItem(CART_STORAGE_KEY);
-        return data ? JSON.parse(data) : [];
+        cart = data ? JSON.parse(data) : [];
     } catch (e) {
         return [];
     }
+
+    if (!Array.isArray(cart)) return [];
+    let changed = false;
+    cart.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        const quantity = Math.min(MAX_PRODUCT_QUANTITY, Math.max(1, parseInt(item.qty, 10) || 1));
+        if (item.qty !== quantity) {
+            item.qty = quantity;
+            changed = true;
+        }
+    });
+    if (changed) {
+        try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch (e) {
+            console.error('Gagal memperbarui kuantitas cart', e);
+        }
+    }
+    return cart;
 }
 
 function saveCart(cart) {
@@ -42,7 +63,7 @@ function updateCartBadge() {
 }
 
 function addToCart(productId, qty = 1) {
-    const count = parseInt(qty, 10) || 1;
+    const count = Math.min(MAX_PRODUCT_QUANTITY, Math.max(1, parseInt(qty, 10) || 1));
     let product = null;
     if (typeof PRODUCTS_DATA !== 'undefined') {
         product = PRODUCTS_DATA.find(p => p.id === productId);
@@ -57,7 +78,12 @@ function addToCart(productId, qty = 1) {
     const existingIndex = cart.findIndex(item => item.id === productId);
 
     if (existingIndex > -1) {
-        cart[existingIndex].qty = (parseInt(cart[existingIndex].qty, 10) || 1) + count;
+        const existingQty = Math.min(MAX_PRODUCT_QUANTITY, Math.max(1, parseInt(cart[existingIndex].qty, 10) || 1));
+        const addedQty = Math.min(count, MAX_PRODUCT_QUANTITY - existingQty);
+        if (addedQty === 0) return 0;
+        cart[existingIndex].qty = existingQty + addedQty;
+        saveCart(cart);
+        return addedQty;
     } else {
         cart.push({
             id: product.id,
@@ -72,6 +98,7 @@ function addToCart(productId, qty = 1) {
     }
 
     saveCart(cart);
+    return count;
 }
 
 function showToast(message) {

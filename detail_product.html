@@ -180,9 +180,13 @@
             // 4. Update Jumlah & Subtotal
             function updateQty(newQty) {
                 if (newQty < 1) return;
-                currentQty = newQty;
+                currentQty = Math.min(MAX_PRODUCT_QUANTITY, newQty);
                 if (qtyDisplay) qtyDisplay.textContent = currentQty;
                 if (btnMinus) btnMinus.disabled = (currentQty <= 1);
+                if (btnPlus) {
+                    btnPlus.disabled = currentQty >= MAX_PRODUCT_QUANTITY;
+                    btnPlus.title = btnPlus.disabled ? `Maksimal ${MAX_PRODUCT_QUANTITY} produk` : 'Tambah jumlah pesanan';
+                }
                 const total = currentQty * unitPrice;
                 if (subtotalDisplay) subtotalDisplay.textContent = formatRupiah(total);
             }
@@ -223,7 +227,13 @@
                 btnAddToCart.addEventListener('click', (e) => {
                     e.preventDefault();
                     if (typeof addToCart === 'function') {
-                        addToCart(product.id, currentQty);
+                        const addedQty = addToCart(product.id, currentQty);
+                        if (addedQty < currentQty) {
+                            showToast(addedQty > 0
+                                ? `Hanya ${addedQty} produk ditambahkan. Maksimal ${MAX_PRODUCT_QUANTITY} per produk di keranjang.`
+                                : `Jumlah maksimal ${MAX_PRODUCT_QUANTITY} produk sudah ada di keranjang.`);
+                            return;
+                        }
                     }
                     showToast(`${currentQty}x ${product.name} berhasil ditambahkan ke keranjang!`);
                 });

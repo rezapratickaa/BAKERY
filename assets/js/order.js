@@ -36,7 +36,7 @@
 
         orderItems.forEach(item => {
             if (item.checked === undefined) item.checked = true;
-            if (!item.qty || item.qty < 1) item.qty = 1;
+            item.qty = Math.min(MAX_PRODUCT_QUANTITY, Math.max(1, parseInt(item.qty, 10) || 1));
         });
     }
 
@@ -97,12 +97,18 @@
                 <div class="order-qty-stepper">
                     <button type="button" data-action="dec" data-idx="${idx}" aria-label="${item.qty <= 1 ? 'Hapus produk' : 'Kurangi jumlah'}" title="${item.qty <= 1 ? 'Hapus dari keranjang' : 'Kurangi jumlah'}">−</button>
                     <span class="order-qty-val">${item.qty}</span>
-                    <button type="button" data-action="inc" data-idx="${idx}" aria-label="Tambah jumlah" title="Tambah jumlah">+</button>
+                    <button type="button" data-action="inc" data-idx="${idx}" aria-label="Tambah jumlah" title="${item.qty >= MAX_PRODUCT_QUANTITY ? `Maksimal ${MAX_PRODUCT_QUANTITY} produk` : 'Tambah jumlah'}" ${item.qty >= MAX_PRODUCT_QUANTITY ? 'disabled' : ''}>+</button>
                 </div>
                 <span class="order-subtotal">${formatRupiah(sub)}</span>
                 <div class="order-action-col">
-                    <button type="button" class="order-remove-btn" data-action="remove" data-idx="${idx}">Hapus</button>
-                    <a href="product.html" class="order-similar-link">Produk Serupa ›</a>
+                    <button type="button" class="order-remove-btn" data-action="remove" data-idx="${idx}" aria-label="Hapus ${item.name}">
+                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                        <span>Hapus</span>
+                    </button>
+                    <a href="product.html" class="order-similar-link">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <span>Produk Serupa</span>
+                    </a>
                 </div>
             </div>`;
         }).join('');
@@ -138,6 +144,7 @@
                 const idx = parseInt(btn.dataset.idx, 10);
 
                 if (action === 'inc') {
+                    if (orderItems[idx].qty >= MAX_PRODUCT_QUANTITY) return;
                     orderItems[idx].qty++;
                     persistCart();
                     render();
@@ -193,10 +200,12 @@
 
         // CHECKOUT & WHATSAPP MODAL LOGIC
         const checkoutModal = document.getElementById('checkoutModal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
         const closeCheckoutModal = document.getElementById('closeCheckoutModal');
         const checkoutForm = document.getElementById('checkoutForm');
         const addressFieldGroup = document.getElementById('addressFieldGroup');
         const customerAddressInput = document.getElementById('orderCustomerAddress');
+        const customerPhoneInput = document.getElementById('orderCustomerPhone');
         const modalSummaryItems = document.getElementById('modalSummaryItems');
         const modalSummaryTotal = document.getElementById('modalSummaryTotal');
 
@@ -230,6 +239,12 @@
                 if (e.target === checkoutModal) {
                     checkoutModal.close();
                 }
+            });
+        }
+
+        if (customerPhoneInput) {
+            customerPhoneInput.addEventListener('input', function () {
+                customerPhoneInput.value = customerPhoneInput.value.replace(/\D/g, '').slice(0, 12);
             });
         }
 
@@ -277,6 +292,12 @@
 
                 if (!phone) {
                     alert('Mohon isi nomor WhatsApp Anda.');
+                    if (phoneInput) phoneInput.focus();
+                    return;
+                }
+
+                if (!/^\d{1,12}$/.test(phone)) {
+                    alert('Nomor WhatsApp hanya boleh berisi angka dan maksimal 12 digit.');
                     if (phoneInput) phoneInput.focus();
                     return;
                 }
